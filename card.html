@@ -359,5 +359,22 @@
   requestAnimationFrame(frame);
 })();
 </script>
+<script>
+// ?from= signs the card, ?loi= replaces the wish (one paragraph per line); text only, never markup
+(() => {
+  const q = new URLSearchParams(location.search);
+  const from = (q.get('from') || '').trim().replace(/\s+/g, ' ').slice(0, 40);
+  const lines = (q.get('loi') || '').slice(0, 600).split('\n').map(s => s.trim()).filter(Boolean);
+  const sign = document.querySelector('.sign');
+  if (from) sign.textContent = 'Từ: ' + from;
+  if (!lines.length) return;
+  const who = document.getElementById('who'), host = who.closest('p');
+  const olds = [...sign.parentElement.querySelectorAll(':scope > p:not(.sign)')];
+  const cls = (olds.find(p => p !== host) || olds[0]).className;
+  if (host) { while (who.nextSibling) who.nextSibling.remove(); who.after((/,$/.test(who.textContent) ? ' ' : ', ') + lines.shift()); }
+  olds.forEach(p => { if (p !== host) p.remove(); });
+  lines.forEach(t => sign.before(Object.assign(document.createElement('p'), { className: cls, textContent: t })));
+})();
+</script>
 </body>
 </html>

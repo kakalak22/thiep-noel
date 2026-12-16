@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Tạo link thiệp hẹn Noel</title>
+<title>Tạo link thiệp Noel</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
@@ -41,14 +41,29 @@
 </head>
 <body>
 <main>
-  <h1>Tạo link thiệp hẹn Noel</h1>
-  <p class="sub">Điền tên và ba lời hẹn. Mỗi người nhận có một link riêng.</p>
+  <h1>Tạo link thiệp Noel</h1>
+  <p class="sub">Chọn thiệp, điền tên và lời chúc. Mỗi người nhận có một link riêng.</p>
   <form id="f" novalidate>
+    <fieldset>
+      <legend>Thiệp</legend>
+      <div class="field"><label for="card">Mẫu thiệp</label><select id="card">
+        <option value="card-w7.html">W7 · Để dành một hôm cho nhau (lịch hẹn)</option>
+        <option value="card-o.html">O · Gỡ nơ mở quà</option>
+        <option value="card-k.html">K · Lắc quả cầu tuyết</option>
+        <option value="card-n.html">N · Tuyết rơi thành tên</option>
+        <option value="card.html">L · Thắp sáng cây thông</option>
+      </select></div>
+    </fieldset>
     <fieldset>
       <legend>Tên</legend>
       <div class="field"><label for="from">Tên bạn (người gửi)</label><input id="from" maxlength="40" autocomplete="nickname" placeholder="Bảo"></div>
       <div class="field"><label for="to">Tên người nhận, mỗi dòng một người</label><textarea id="to" placeholder="Lan&#10;Minh"></textarea>
         <p class="help">Để trống thì thiệp gọi chung là "Cậu".</p></div>
+    </fieldset>
+    <fieldset>
+      <legend>Lời chúc <small>không bắt buộc</small></legend>
+      <div class="field"><label for="loi">Lời chúc riêng, mỗi dòng là một đoạn</label><textarea id="loi" maxlength="600" style="min-height:120px"></textarea>
+        <p class="help">Để trống thì dùng lời chúc có sẵn của thiệp. Thiệp đã có sẵn câu "Tên ơi," ở đầu, cậu chỉ cần viết phần sau.</p></div>
     </fieldset>
     <div id="plans"></div>
     <button class="make">Tạo link</button>
@@ -81,20 +96,27 @@
     $('plans').append(fs);
   });
 
+  const isW7 = () => $('card').value === 'card-w7.html';
+  const sync = () => { $('plans').hidden = !isW7(); };
+  $('card').addEventListener('change', () => { sync(); $('out').replaceChildren(); });
+  sync();
+
   $('f').addEventListener('submit', e => {
     e.preventDefault();
     const err = $('err'), out = $('out'); err.textContent = ''; out.replaceChildren();
     const vals = PLANS.map(p => ({ p, d: +$(p.k + 'd').value, t: $(p.k + 't').value, w: $(p.k + 'w').value.trim().replace(/\s+/g, ' ') }));
-    if (new Set(vals.map(v => v.d)).size < 3) return err.textContent = 'Ba lời hẹn cần ba ngày khác nhau.';
-    if (vals.some(v => !/^\d{2}:\d{2}$/.test(v.t))) return err.textContent = 'Điền giờ cho cả ba lời hẹn nha.';
-    if (vals.some(v => !v.w)) return err.textContent = 'Điền chỗ gặp cho cả ba lời hẹn nha.';
+    if (isW7() && new Set(vals.map(v => v.d)).size < 3) return err.textContent = 'Ba lời hẹn cần ba ngày khác nhau.';
+    if (isW7() && vals.some(v => !/^\d{2}:\d{2}$/.test(v.t))) return err.textContent = 'Điền giờ cho cả ba lời hẹn nha.';
+    if (isW7() && vals.some(v => !v.w)) return err.textContent = 'Điền chỗ gặp cho cả ba lời hẹn nha.';
     const from = $('from').value.trim();
     const names = $('to').value.split('\n').map(s => s.trim()).filter(Boolean);
     (names.length ? names : ['']).forEach(name => {
-      const u = new URL('card-w7.html', location.href);
+      const u = new URL($('card').value, location.href);
       if (name) u.searchParams.set('to', name);
       if (from) u.searchParams.set('from', from);
-      vals.forEach(v => { // only write what differs from the card's default, keeps links short
+      const loi = $('loi').value.split('\n').map(t => t.trim()).filter(Boolean).join('\n');
+      if (loi) u.searchParams.set('loi', loi);
+      if (isW7()) vals.forEach(v => { // only write what differs from the card's default, keeps links short
         if (v.d !== v.p.day || v.t !== v.p.time || v.w !== v.p.where) u.searchParams.set(v.p.k, v.d + '|' + v.t + '|' + v.w);
       });
       const link = u.href, li = mk('li');

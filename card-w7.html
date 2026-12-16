@@ -130,7 +130,7 @@
       <p class="when" id="when" tabindex="-1"></p>
       <p class="climax" id="climax"></p>
       <div class="rest">
-        <p class="wish">Chúc cậu một mùa Noel ấm bụng, nhẹ lòng. Mong năm tới hai đứa vẫn có thời gian cho nhau, kể cả những hôm chẳng có gì đặc biệt.</p>
+        <p class="wish" id="wish">Chúc cậu một mùa Noel ấm bụng, nhẹ lòng. Mong năm tới hai đứa vẫn có thời gian cho nhau, kể cả những hôm chẳng có gì đặc biệt.</p>
         <p class="invite" id="invite"></p>
         <p class="sign" id="sign">Hẹn cậu nha.</p>
         <button class="reply" id="reply">Nhắn lại là mình chọn cái này</button>
@@ -171,6 +171,8 @@
     $('sheetTitle').textContent = 'Nhắn ' + from + ' một câu nha';
   }
   const who = from || 'người gửi thiệp';
+  const loi = (q.get('loi') || '').slice(0, 600).split('\n').map(t => t.trim()).filter(Boolean);
+  if (loi.length) { const w = $('wish'); w.textContent = loi.shift(); loi.reverse().forEach(t => w.after(Object.assign(document.createElement('p'), { className: 'wish', textContent: t }))); }
 
   // three promises; the sender can move day/time/place via ?ak= &dp= &nt= ("day|HH:MM|place", made by tao-link.html)
   const PLANS = [
