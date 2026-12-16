@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#9E1A2E">
+<title>Có một bông tuyết biết tên cậu</title>
+<meta name="description" content="Chạm để gửi tuyết xuống, và xem tuyết viết gì cho cậu.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Có một bông tuyết biết tên cậu">
+<meta property="og:description" content="Chạm để gửi tuyết xuống, và xem tuyết viết gì cho cậu.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--red:#B51F35;--deep:#710F23;--cream:#FFF7EB;--pine:#174A3A;--gold:#E8C780}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;overflow:hidden;background:var(--deep);color:var(--cream)}
+  body{font:400 18px/1.55 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .stage{position:fixed;inset:0;height:100vh;height:100dvh;overflow:hidden;
+    background:radial-gradient(ellipse 90% 70% at 50% 40%,#B51F35 0,#9a1a2d 55%,#710F23 100%)}
+  .stage:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .05 0 0 0 0 .1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+  canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;z-index:1}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+  button:focus-visible{outline:2px solid var(--cream);outline-offset:4px;border-radius:6px}
+  .top{position:absolute;z-index:3;top:max(14px,env(safe-area-inset-top));right:16px;font-size:16px;padding:8px 6px;opacity:.92}
+  .sound{position:absolute;z-index:3;right:16px;bottom:max(18px,env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center;font-size:16px;padding:8px 6px;opacity:.92}
+  .sound svg{width:20px;height:20px}
+  .title{position:absolute;z-index:2;left:0;right:0;top:max(9%,52px);margin:0;text-align:center;pointer-events:none;
+    font:700 clamp(54px,min(19vw,12.5vh),118px)/.94 'Be Vietnam Pro',sans-serif;letter-spacing:-.045em}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .hint{position:absolute;z-index:2;left:0;right:0;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 96px);margin:0;text-align:center;
+    font-size:clamp(18px,4.8vw,22px);font-weight:500;pointer-events:none;transition:opacity .5s}
+  .ripple{position:absolute;z-index:2;left:50%;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 52px);width:34px;height:34px;margin-left:-17px;pointer-events:none;color:var(--gold);transition:opacity .5s}
+  .ripple i{position:absolute;inset:0;border:1.5px solid currentColor;border-radius:50%;animation:rip 2s ease-out infinite}
+  .ripple i:nth-child(2){animation-delay:1s}
+  .ripple b{position:absolute;inset:11px;border:1.5px solid currentColor;border-radius:50%}
+  @keyframes rip{from{transform:scale(.5);opacity:.9}to{transform:scale(1.6);opacity:0}}
+  .branch{position:absolute;z-index:2;left:-14px;bottom:-10px;width:min(52vw,250px);pointer-events:none}
+  .wish{position:absolute;z-index:2;left:0;right:0;bottom:0;overflow-y:auto;padding:0 26px calc(max(18px,env(safe-area-inset-bottom)) + 112px);
+    transition:opacity .7s ease,transform .7s ease}
+  .wish-inner{max-width:460px;margin:0 auto}
+  .wish p{margin:0 0 14px;font-size:clamp(18px,4.7vw,20px)}
+  .sign{opacity:.85;margin-top:20px!important;font-weight:600}
+  .replay{font-size:16px;text-decoration:underline;text-underline-offset:5px;padding:6px 0;opacity:.9}
+  .hide{opacity:0;transform:translateY(10px);pointer-events:none}
+  @media (prefers-reduced-motion:reduce){.ripple i{animation:none}.wish{transition:none}}
+</style>
+</head>
+<body>
+<main class="stage">
+  <canvas id="c" aria-hidden="true"></canvas>
+  <button class="top" id="skip">Đọc lời chúc</button>
+  <h1 class="title" id="title">Noel<br>vui nhé</h1>
+  <p class="sr" id="srName" aria-live="polite"></p>
+
+  <p class="hint" id="hint">Chạm để gửi tuyết xuống</p>
+  <div class="ripple" id="ripple" aria-hidden="true"><i></i><i></i><b></b></div>
+
+  <section class="wish hide" id="wish">
+    <div class="wish-inner">
+      <p><span id="who">Cậu ơi</span>, giữa bao nhiêu tin nhắn cuối năm, chiếc thiệp này được gửi riêng cho cậu.</p>
+      <p>Chúc cậu một mùa Noel vui theo cách mình thích, có người nhớ tới và có những chuyện nhỏ đáng mong chờ.</p>
+      <p>Nhớ để dành cho mình một buổi gặp nhé!</p>
+      <p class="sign">Từ: Bạn của bạn</p>
+      <button class="replay" id="replay">Xem lại</button>
+    </div>
+  </section>
+
+  <svg class="branch" viewBox="0 0 260 130" aria-hidden="true">
+    <g stroke-linecap="round" fill="none">
+      <path d="M-4 128C60 96 120 70 196 44" stroke="#3b2a1c" stroke-width="3"/>
+      <g stroke="#1f5a43" stroke-width="2.2">
+        <path d="M20 116l-10-22M34 109l-8-26M48 102l-4-28M62 96l-2-28M76 90l2-27M90 84l4-27M104 78l5-25M118 73l7-24M132 67l8-22M146 62l9-20M160 57l10-18M174 52l10-15"/>
+        <path d="M22 115l22 6M36 108l25 8M50 101l26 9M64 95l27 9M78 89l27 9M92 83l26 9M106 77l25 9M120 72l24 8M134 66l22 8M148 61l20 7M162 56l18 6M176 51l15 5"/>
+      </g>
+      <g stroke="#2d7a59" stroke-width="1.4" opacity=".8">
+        <path d="M27 112l-6-20M55 99l-1-24M83 87l4-24M111 75l7-22M139 64l9-19M167 54l10-15"/>
+      </g>
+    </g>
+    <g fill="#E8C780"><circle cx="112" cy="92" r="5"/><circle cx="124" cy="96" r="4.2"/><circle cx="118" cy="85" r="3.6"/></g>
+    <g stroke="#6b4a24" stroke-width="1.2"><path d="M112 87l2-10M124 92l-4-14M118 82l-3-5"/></g>
+  </svg>
+
+  <button class="sound" id="sound" aria-pressed="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" opacity=".35"/></svg>
+    <span id="soundLabel">Bật tiếng</span>
+  </button>
+</main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const raw = (new URLSearchParams(location.search).get('to') || '').trim().replace(/\s+/g, ' ').slice(0, 40);
+  const NAME = raw || 'Cậu';
+  $('who').textContent = NAME + ' ơi';
+  $('srName').textContent = 'Gửi ' + NAME;
+  if (raw) document.title = raw + ' ơi, có một bông tuyết biết tên cậu';
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const cvs = $('c'), ctx = cvs.getContext('2d');
+  const wish = $('wish'), hint = $('hint'), ripple = $('ripple');
+  let W = 0, H = 0, DPR = 1;
+
+  // ---- sprites ----
+  const mk = (size, draw) => { const c = document.createElement('canvas'); c.width = c.height = size; draw(c.getContext('2d'), size); return c; };
+  const DOT = mk(32, (g, s) => {
+    const gr = g.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
+    gr.addColorStop(0, 'rgba(255,250,240,1)'); gr.addColorStop(.45, 'rgba(255,247,235,.95)'); gr.addColorStop(1, 'rgba(255,247,235,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, s, s);
+  });
+  const FLAKE = mk(48, (g, s) => {
+    g.translate(s / 2, s / 2); g.strokeStyle = '#FFF7EB'; g.lineWidth = 2.2; g.lineCap = 'round';
+    for (let i = 0; i < 6; i++) {
+      g.rotate(Math.PI / 3); g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -20);
+      g.moveTo(0, -11); g.lineTo(-6, -17); g.moveTo(0, -11); g.lineTo(6, -17); g.stroke();
+    }
+  });
+
+  // ---- name layout + target sampling ----
+  let font = 0, lines = [], box = { top: 0, bottom: 0 }, targets = [];
+  const FONT = s => `700 ${s}px 'Be Vietnam Pro', system-ui, sans-serif`;
+  function fitName() {
+    const titleR = $('title').getBoundingClientRect();
+    const maxW = W * 0.88, top = titleR.bottom + H * 0.035;
+    let size = Math.min(H * 0.17, 190, W * 0.42);
+    ctx.font = FONT(size);
+    lines = [NAME];
+    const words = NAME.split(' ');
+    if (ctx.measureText(NAME).width > maxW && words.length > 1) { // balance onto two lines
+      let best = 1, diff = Infinity;
+      for (let i = 1; i < words.length; i++) {
+        const d = Math.abs(ctx.measureText(words.slice(0, i).join(' ')).width - ctx.measureText(words.slice(i).join(' ')).width);
+        if (d < diff) { diff = d; best = i; }
+      }
+      lines = [words.slice(0, best).join(' '), words.slice(best).join(' ')];
+    }
+    const widest = () => Math.max(...lines.map(l => (ctx.font = FONT(size), ctx.measureText(l).width)));
+    while (size > 30 && widest() > maxW) size -= 2;
+    if (lines.length === 2) size = Math.min(size, H * 0.11);
+    font = size;
+    const lh = size * 1.02;
+    box.top = top;
+    box.firstBaseline = top + size * 1.0;          // room for stacked diacritics above
+    box.bottom = box.firstBaseline + lh * (lines.length - 1) + size * 0.3;
+    box.lh = lh;
+    wish.style.top = (box.bottom + 14) + 'px';
+  }
+  function drawName(g, text, alpha = 1) {
+    g.font = FONT(font); g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+    if ('letterSpacing' in g) g.letterSpacing = (-0.035 * font).toFixed(1) + 'px';
+    g.fillStyle = `rgba(255,247,235,${alpha})`;
+    text.forEach((l, i) => g.fillText(l, W / 2, box.firstBaseline + i * box.lh));
+  }
+  function sample() {
+    const off = document.createElement('canvas'); off.width = W; off.height = H;
+    const g = off.getContext('2d', { willReadFrequently: true });
+    drawName(g, lines);
+    const full = g.getImageData(0, 0, W, H).data;
+    g.clearRect(0, 0, W, H);
+    drawName(g, lines.map(l => l.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D')));
+    const bare = g.getImageData(0, 0, W, H).data;
+    let filled = 0;
+    for (let i = 3; i < full.length; i += 16) if (full[i] > 128) filled++;
+    filled *= 4;
+    const MAXP = W < 700 ? 1300 : 2000;
+    const gap = Math.max(3, Math.ceil(Math.sqrt(filled / MAXP)));
+    const out = [];
+    const y0 = Math.max(0, Math.floor(box.top - font * 0.2)), y1 = Math.min(H, Math.ceil(box.bottom + font * 0.2));
+    for (let y = y0; y < y1; y += gap) for (let x = (y / gap) % 2 ? gap / 2 | 0 : 0; x < W; x += gap) {
+      const i = (y * W + x) * 4 + 3;
+      if (full[i] > 128) out.push({ x, y, mark: bare[i] < 60 });
+    }
+    targets = out; return gap;
+  }
+
+  // ---- particles ----
+  let P = [], gap = 4;
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  function spawnFalling(p, anywhere) {
+    if (!p.lead) { p.x = rnd(0, W); p.y = -rnd(20, H * 0.6); p.vx = 0; p.vy = 0; p.sway = 0; return; } // waits above the screen
+    p.x = W / 2 + rnd(-1, 1) * Math.min(W * 0.2, 150) * Math.random();
+    p.y = anywhere ? rnd(box.top - 40, H * 0.8) : rnd(box.top - 60, box.top - 10);
+    p.vx = 0; p.vy = rnd(28, 70); p.sway = rnd(0, 6.28);
+  }
+  function build() {
+    gap = sample();
+    P = targets.map((t, i) => {
+      const p = { tx: t.x, ty: t.y, mark: t.mark, lead: i % 18 === 0, flake: i % 54 === 0, size: rnd(0.9, 1.25) };
+      spawnFalling(p, true); return p;
+    });
+  }
+
+  // ---- state ----
+  let state = 'intro', formAt = 0, lastWind = 0, solid = 0, tingDone = false, settleFlake = 0;
+  const pointer = { x: -999, y: -999, vx: 0, vy: 0, down: false };
+
+  function startForm(x) {
+    if (state !== 'intro') return;
+    state = 'form'; formAt = performance.now();
+    hint.classList.add('hide'); ripple.classList.add('hide');
+    const span = Math.max(1, ...P.map(p => p.tx));
+    P.forEach(p => {
+      // left → right, randomised, diacritics last
+      p.delay = (p.tx / span) * 0.55 + rnd(0, 0.45) + (p.mark ? 0.95 : 0);
+      if (Math.abs(p.x - x) < 80) p.delay *= 0.5;      // the touched part of the stream answers first
+    });
+  }
+  function showFinal(instant) {
+    state = 'final'; solid = instant ? 1 : solid;
+    hint.classList.add('hide'); ripple.classList.add('hide');
+    wish.classList.remove('hide');
+    if (instant) P.forEach(p => { p.x = p.tx; p.y = p.ty; p.vx = p.vy = 0; p.delay = 0; });
+    if (!tingDone) { tingDone = true; ting(); settleFlake = performance.now(); }
+    if (reduce.matches) render(performance.now());
+  }
+  function reset() {
+    state = 'intro'; solid = 0; tingDone = false; settleFlake = 0;
+    wish.classList.add('hide'); hint.classList.remove('hide'); ripple.classList.remove('hide');
+    P.forEach(p => spawnFalling(p, true));
+    if (reduce.matches) showFinal(true);
+  }
+
+  // ---- sound (off by default) ----
+  let ac = null, soundOn = false;
+  function ting() {
+    if (!soundOn || !ac) return;
+    const t = ac.currentTime;
+    [[1568, .09, 0], [2093, .06, .07], [3136, .025, .07]].forEach(([f, v, d]) => {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t + d); g.gain.exponentialRampToValueAtTime(v, t + d + .01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + d + 1.6);
+      o.connect(g).connect(ac.destination); o.start(t + d); o.stop(t + d + 1.7);
+    });
+  }
+  $('sound').addEventListener('click', () => {
+    soundOn = !soundOn;
+    try {
+      if (soundOn && !ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+      if (ac && ac.state === 'suspended') ac.resume();
+    } catch (e) { soundOn = false; }
+    $('sound').setAttribute('aria-pressed', soundOn);
+    $('soundLabel').textContent = soundOn ? 'Tắt tiếng' : 'Bật tiếng';
+    $('wave').setAttribute('opacity', soundOn ? '1' : '.35');
+  });
+  $('skip').addEventListener('click', () => showFinal(true));
+  $('replay').addEventListener('click', reset);
+
+  // ---- input: tap starts, movement is wind ----
+  cvs.addEventListener('pointerdown', e => {
+    pointer.down = true; pointer.x = e.clientX; pointer.y = e.clientY; pointer.vx = pointer.vy = 0;
+    cvs.setPointerCapture(e.pointerId);
+    if (state === 'intro') startForm(e.clientX);
+    else if (state === 'final') lastWind = performance.now(); // tap on the name scatters it
+  });
+  cvs.addEventListener('pointermove', e => {
+    const dx = e.clientX - pointer.x, dy = e.clientY - pointer.y;
+    pointer.vx = dx; pointer.vy = dy; pointer.x = e.clientX; pointer.y = e.clientY;
+    if (pointer.down || e.pointerType === 'mouse') lastWind = performance.now();
+  });
+  const up = () => { pointer.down = false; };
+  cvs.addEventListener('pointerup', up); cvs.addEventListener('pointercancel', up);
+  cvs.addEventListener('pointerleave', () => { pointer.x = pointer.y = -999; });
+
+  // ---- render ----
+  function render(now) {
+    ctx.clearRect(0, 0, W, H);
+    const r = Math.max(1.4, gap * 0.62);
+    const pa = 1 - solid;
+    if (pa > 0.01) for (const p of P) {
+      if (p.y < -8) continue;
+      const s = (p.flake && state === 'intro' ? 6 : r) * p.size;
+      ctx.globalAlpha = pa * (state === 'intro' ? 0.85 : 1);
+      ctx.drawImage(p.flake && state === 'intro' ? FLAKE : DOT, p.x - s, p.y - s, s * 2, s * 2);
+    }
+    ctx.globalAlpha = 1;
+    if (solid > 0.01) drawName(ctx, lines, solid);
+    // one small flake rests on the name, then melts
+    if (settleFlake) {
+      const age = (now - settleFlake) / 1000, a = age < 0.4 ? age / 0.4 : Math.max(0, 1 - (age - 2.6) / 1.2);
+      if (a > 0) {
+        ctx.font = FONT(font); ctx.textAlign = 'center';
+        const w = ctx.measureText(lines[0]).width;
+        const s = Math.max(14, font * 0.16);
+        ctx.globalAlpha = a; ctx.drawImage(FLAKE, W / 2 + w / 2 - s * 0.9, box.firstBaseline - font * 0.78 - s, s * 2, s * 2);
+        ctx.globalAlpha = 1;
+      } else if (age > 4) settleFlake = 0;
+    }
+  }
+
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (!reduce.matches && P.length) {
+      const t = (now - formAt) / 1000;
+      const windOn = now - lastWind < 120 && pointer.x > -999;
+      for (const p of P) {
+        const active = state !== 'intro' && t > p.delay;
+        if (!active) { // falling stream
+          if (!p.lead) { if (state !== 'intro') p.y += 260 * dt; continue; }
+          p.sway += dt * 1.4;
+          p.x += (Math.sin(p.sway) * 14 + p.vx) * dt; p.y += p.vy * dt;
+          p.vx *= 0.94;
+          if (p.y > H * 0.8) spawnFalling(p, false);
+        } else {           // spring toward the letter
+          p.vx += ((p.tx - p.x) * 38 - p.vx * 8.5) * dt;
+          p.vy += ((p.ty - p.y) * 38 - p.vy * 8.5) * dt;
+          p.x += p.vx * dt; p.y += p.vy * dt;
+        }
+        if (windOn) {
+          const dx = p.x - pointer.x, dy = p.y - pointer.y, d2 = dx * dx + dy * dy, R = 70;
+          if (d2 < R * R) {
+            const f = (1 - Math.sqrt(d2) / R);
+            p.vx += (dx * 9 + pointer.vx * 30) * f * dt * 6;
+            p.vy += (dy * 9 + pointer.vy * 30) * f * dt * 6;
+          }
+        }
+      }
+      if (state === 'form' && t > 2.6) showFinal(false);
+      const calm = state === 'final' && now - lastWind > 650 && !pointer.down;
+      solid += ((calm ? 1 : 0) - solid) * Math.min(1, dt * (calm ? 3 : 14));
+      render(now);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function layout() {
+    DPR = Math.min(2, devicePixelRatio || 1);
+    W = innerWidth; H = innerHeight;
+    cvs.width = W * DPR; cvs.height = H * DPR;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    fitName(); build();
+    if (state !== 'intro') showFinal(true);
+    if (reduce.matches) render(performance.now());
+  }
+
+  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(layout, 150); });
+  reduce.addEventListener('change', () => { if (reduce.matches) showFinal(true); });
+  const fontReady = document.fonts ? Promise.race([document.fonts.load(FONT(100)), new Promise(r => setTimeout(r, 1500))]) : Promise.resolve();
+  fontReady.then(() => {
+    layout();
+    if (reduce.matches) showFinal(true);
+    requestAnimationFrame(frame);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tạo link thiệp hẹn Noel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#F7EFDF;--light:#FFF9EF;--ink:#352E28;--ink2:#65594D;--pine:#284B40;--brick:#A94438;--line:#dccfb9}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 'Be Vietnam Pro',system-ui,sans-serif}
+  main{max-width:560px;margin:0 auto;padding:36px 20px 60px}
+  h1{font:600 30px/1.15 'Lora',Georgia,serif;margin:0 0 6px}
+  .sub{margin:0 0 26px;color:var(--ink2)}
+  fieldset{min-width:0;border:0;margin:0 0 18px;padding:16px;background:var(--light);border-radius:12px;box-shadow:0 1px 3px rgba(80,55,30,.12)}
+  legend{float:left;width:100%;padding:0;margin:0 0 10px;font:600 18px 'Lora',Georgia,serif}
+  legend small{font:400 13px 'Be Vietnam Pro',sans-serif;color:var(--ink2);margin-left:6px}
+  label{display:block;font-weight:500;font-size:14px;margin:0 0 4px;color:var(--ink2)}
+  input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:inherit}
+  textarea{min-height:84px;resize:vertical}
+  .grid{clear:both;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .grid .wide{grid-column:1/-1}
+  .field{margin-bottom:10px}
+  .help{font-size:13px;color:var(--ink2);margin:4px 0 0}
+  button{font:inherit;cursor:pointer;border:0;border-radius:10px}
+  .make{display:block;width:100%;padding:14px;background:var(--pine);color:var(--light);font-weight:600;font-size:17px}
+  .err{color:var(--brick);font-weight:500;min-height:1.5em;margin:10px 0 0}
+  .out{list-style:none;margin:18px 0 0;padding:0}
+  .out li{background:var(--light);border-radius:12px;padding:12px 14px;margin-bottom:10px;box-shadow:0 1px 3px rgba(80,55,30,.12)}
+  .out b{display:block;margin-bottom:4px}
+  .out code{display:block;font-size:12.5px;word-break:break-all;color:var(--ink2);margin-bottom:8px}
+  .out .acts{display:flex;gap:8px}
+  .out button,.out a{padding:8px 14px;font-size:14px;font-weight:600;border-radius:8px;text-decoration:none}
+  .out button{background:var(--pine);color:var(--light)}
+  .out a{border:1.5px solid var(--pine);color:var(--pine)}
+  :focus-visible{outline:2px solid var(--pine);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Tạo link thiệp hẹn Noel</h1>
+  <p class="sub">Điền tên và ba lời hẹn. Mỗi người nhận có một link riêng.</p>
+  <form id="f" novalidate>
+    <fieldset>
+      <legend>Tên</legend>
+      <div class="field"><label for="from">Tên bạn (người gửi)</label><input id="from" maxlength="40" autocomplete="nickname" placeholder="Bảo"></div>
+      <div class="field"><label for="to">Tên người nhận, mỗi dòng một người</label><textarea id="to" placeholder="Lan&#10;Minh"></textarea>
+        <p class="help">Để trống thì thiệp gọi chung là "Cậu".</p></div>
+    </fieldset>
+    <div id="plans"></div>
+    <button class="make">Tạo link</button>
+    <p class="err" id="err" role="alert"></p>
+  </form>
+  <ul class="out" id="out" aria-live="polite"></ul>
+</main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  // same keys and defaults as card-w7.html
+  const PLANS = [
+    { k: 'ak', name: 'Ăn khuya', day: 20, time: '21:00', where: 'ở Hồ Con Rùa' },
+    { k: 'dp', name: 'Dạo phố', day: 23, time: '19:00', where: 'trước Bưu điện Thành phố' },
+    { k: 'nt', name: 'Ngồi tám', day: 27, time: '15:00', where: 'trước Bưu điện Thành phố' },
+  ];
+  const mk = (tag, props) => Object.assign(document.createElement(tag), props);
+  PLANS.forEach(p => {
+    const fs = mk('fieldset'), lg = mk('legend', { textContent: p.name });
+    lg.append(mk('small', { textContent: 'tháng 12/2026' }));
+    const g = mk('div', { className: 'grid' });
+    const day = mk('select', { id: p.k + 'd' });
+    for (let d = 1; d <= 31; d++) day.append(mk('option', { value: d, textContent: d + '/12', selected: d === p.day }));
+    const time = mk('input', { id: p.k + 't', type: 'time', value: p.time });
+    const where = mk('input', { id: p.k + 'w', value: p.where, maxLength: 60 });
+    const box = (lab, el, wide) => { const f = mk('div', { className: 'field' + (wide ? ' wide' : '') }); f.append(mk('label', { htmlFor: el.id, textContent: lab }), el); return f; };
+    g.append(box('Ngày', day), box('Giờ', time), box('Gặp ở đâu', where, true));
+    fs.append(lg, g);
+    fs.append(mk('p', { className: 'help', textContent: 'Viết như "ở Hồ Gươm", "trước nhà sách". Thiếu "ở" thì thiệp tự thêm.' }));
+    $('plans').append(fs);
+  });
+
+  $('f').addEventListener('submit', e => {
+    e.preventDefault();
+    const err = $('err'), out = $('out'); err.textContent = ''; out.replaceChildren();
+    const vals = PLANS.map(p => ({ p, d: +$(p.k + 'd').value, t: $(p.k + 't').value, w: $(p.k + 'w').value.trim().replace(/\s+/g, ' ') }));
+    if (new Set(vals.map(v => v.d)).size < 3) return err.textContent = 'Ba lời hẹn cần ba ngày khác nhau.';
+    if (vals.some(v => !/^\d{2}:\d{2}$/.test(v.t))) return err.textContent = 'Điền giờ cho cả ba lời hẹn nha.';
+    if (vals.some(v => !v.w)) return err.textContent = 'Điền chỗ gặp cho cả ba lời hẹn nha.';
+    const from = $('from').value.trim();
+    const names = $('to').value.split('\n').map(s => s.trim()).filter(Boolean);
+    (names.length ? names : ['']).forEach(name => {
+      const u = new URL('card-w7.html', location.href);
+      if (name) u.searchParams.set('to', name);
+      if (from) u.searchParams.set('from', from);
+      vals.forEach(v => { // only write what differs from the card's default, keeps links short
+        if (v.d !== v.p.day || v.t !== v.p.time || v.w !== v.p.where) u.searchParams.set(v.p.k, v.d + '|' + v.t + '|' + v.w);
+      });
+      const link = u.href, li = mk('li');
+      const copy = mk('button', { type: 'button', textContent: 'Sao chép' });
+      copy.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(link); copy.textContent = 'Đã sao chép'; }
+        catch (_) { copy.textContent = 'Nhấn giữ link để chép'; }
+      });
+      const acts = mk('div', { className: 'acts' });
+      acts.append(copy, mk('a', { href: link, target: '_blank', rel: 'noopener', textContent: 'Xem thử' }));
+      li.append(mk('b', { textContent: name || 'Không ghi tên' }), mk('code', { textContent: link }), acts);
+      out.append(li);
+    });
+  });
+})();
+</script>
+</body>
+</html>

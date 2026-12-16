@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7EFDF">
+<title>Để dành một hôm cho nhau</title>
+<meta name="description" content="Ba lời hẹn Noel đã khoanh sẵn trên lịch. Cậu chọn một hôm nha.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Để dành một hôm cho nhau">
+<meta property="og:description" content="Ba lời hẹn Noel đã khoanh sẵn trên lịch. Cậu chọn một hôm nha.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#F7EFDF;--light:#FFF9EF;--ink:#352E28;--ink2:#65594D;--pine:#284B40;--brick:#A94438;--lamp:#E4B565;
+    --serif:'Lora',Georgia,serif;--ease:cubic-bezier(.65,0,.25,1)}
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%}
+  body{background:var(--paper);color:var(--ink);font:400 16px/1.55 'Be Vietnam Pro',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .45 0 0 0 0 .3 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+  :focus-visible{outline:2px solid var(--pine);outline-offset:3px;border-radius:6px}
+  .col{position:relative;z-index:1;max-width:460px;margin:0 auto;padding:max(7vh,40px) 22px 40px}
+  .hoa{position:fixed;z-index:0;pointer-events:none;top:-6px;right:max(-10px,calc(50vw - 260px));width:min(50vw,240px)}
+  .hoa.b{top:auto;right:auto;bottom:-20px;left:max(-30px,calc(50vw - 270px));width:min(28vw,130px);bottom:-36px;transform:rotate(180deg);opacity:.8}
+
+  /* ---- home ---- */
+  .hello{font:500 19px/1.3 var(--serif);margin:0 0 8px;overflow-wrap:anywhere}
+  h1{font:600 clamp(36px,10.6vw,48px)/1.08 var(--serif);margin:0 0 14px;letter-spacing:-.01em}
+  .lead{margin:0 0 22px;color:var(--ink2);max-width:22em;overflow-wrap:anywhere}
+  .cal{position:relative;background:var(--light);border-radius:6px;padding:0 10px 12px;
+    box-shadow:0 1px 0 rgba(0,0,0,.04),0 14px 30px -12px rgba(80,55,30,.35),0 2px 6px rgba(80,55,30,.12)}
+  .cal-top{height:22px;margin:0 -10px 10px;border-radius:6px 6px 0 0;background:linear-gradient(#b5574a,var(--brick));position:relative}
+  .cal-top:before,.cal-top:after{content:"";position:absolute;top:-10px;width:8px;height:24px;border-radius:5px;background:linear-gradient(90deg,#8a6a3a,#e3c27e,#8a6a3a);left:14%}
+  .cal-top:after{left:auto;right:14%}
+  .cal-head{display:flex;justify-content:space-between;align-items:baseline;padding:2px 6px 8px}
+  .cal-head b{font:600 clamp(24px,7vw,30px)/1 var(--serif);letter-spacing:.02em}
+  .cal-head span{font:500 18px var(--serif);color:var(--ink2)}
+  .grid{display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid #e2d6c2;border-left:1px solid #e2d6c2}
+  .grid>*{border-right:1px solid #e2d6c2;border-bottom:1px solid #e2d6c2;min-height:clamp(52px,7.4vh,62px);display:flex;flex-direction:column;align-items:center;justify-content:center;
+    font:500 clamp(15px,4.4vw,18px)/1 var(--serif);color:var(--ink2);position:relative}
+  .grid .dow{min-height:30px;font:500 12px 'Be Vietnam Pro',sans-serif;letter-spacing:.04em}
+  .day.hen{color:var(--ink);font-weight:600;transition:opacity .4s,transform .25s}
+  .day.hen small{display:block;font:600 10.5px/1.1 'Be Vietnam Pro',sans-serif;margin-top:2px;white-space:nowrap;letter-spacing:-.01em;text-align:center;color:var(--brick)}
+  .day.hen svg{position:absolute;left:-8px;top:-2px;width:calc(100% + 16px);height:calc(100% + 4px);z-index:1;overflow:visible;pointer-events:none}
+  .day.hen path{fill:none;stroke:var(--brick);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1;animation:draw .55s .16s var(--ease) forwards}
+  .day.hen:nth-of-type(2n) path{animation-delay:.24s}.day.hen:nth-of-type(3n) path{animation-delay:.3s}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .day.hen:active{transform:scale(.95)}
+  .picking .day.hen{opacity:.45}.picking .day.hen.on{opacity:1;transform:scale(1.08)}
+  .hint{margin:18px 0 2px;text-align:center;font-weight:500}
+  .note{margin:0;text-align:center;color:var(--ink2);font-size:14.5px}
+
+  /* ---- the opened day ---- */
+  .view{position:fixed;inset:0;z-index:5;background:var(--paper);overflow-y:auto;-webkit-overflow-scrolling:touch;visibility:hidden;
+    clip-path:inset(var(--ct,40%) var(--cr,40%) var(--cb,40%) var(--cl,40%) round 10px);transition:clip-path .65s var(--ease),visibility 0s .65s}
+  .view.show{visibility:visible;clip-path:inset(0 0 0 0 round 0);transition:clip-path .65s var(--ease),visibility 0s}
+  .view-in{max-width:460px;margin:0 auto;min-height:100%;position:relative;z-index:1}
+  .photo{position:relative;height:min(68vh,calc(460px * 1.25));overflow:hidden;transition:height .5s var(--ease);
+    -webkit-mask:linear-gradient(#000 88%,transparent);mask:linear-gradient(#000 88%,transparent)}
+  .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;display:block;transform:scale(1.18);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+  .show .photo img{transform:scale(1)}
+  .msg .photo{height:min(34vh,260px)}
+  .tear{position:absolute;left:50%;top:max(14px,env(safe-area-inset-top));transform:translateX(-50%);width:86px;padding:14px 0 8px;text-align:center;background:var(--light);
+    border-radius:4px;box-shadow:0 6px 14px rgba(40,25,10,.3);font:600 34px/1 var(--serif);transition:opacity .4s}
+  .tear:before{content:"";position:absolute;left:0;right:0;top:0;height:9px;border-radius:4px 4px 0 0;background:var(--brick)}
+  .tear span{display:inline-block;padding:4px 8px 6px;border:2px solid var(--brick);border-radius:50% 46% 52% 48%;}
+  .msg .tear{opacity:0}
+  .body{padding:4px 24px 48px}
+  .when{font-weight:500;color:var(--ink2);margin:0 0 10px;font-size:15px;outline:none}
+  .climax{font:600 clamp(28px,8vw,36px)/1.2 var(--serif);margin:4px 0 0;white-space:pre-line;text-align:center;opacity:0;transition:opacity .9s}
+  .peak .climax{opacity:1}
+  .msg .climax{display:none}
+  .rest{display:none}
+  .msg .rest{display:block;animation:rise .6s var(--ease) both}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}}
+  .wish{font:500 clamp(21px,5.8vw,24px)/1.38 var(--serif);margin:0 0 18px}
+  .invite{margin:0 0 16px;font-size:16.5px}
+  .sign{margin:0 0 24px;font-weight:500;overflow-wrap:anywhere}
+  .reply{display:block;width:100%;padding:15px 18px;border-radius:12px;background:var(--pine);color:var(--light);font-weight:600;font-size:16.5px;line-height:1.35;
+    box-shadow:0 8px 18px -8px rgba(40,75,64,.7);overflow-wrap:anywhere}
+  .reply:active{transform:translateY(1px)}
+  .small{margin:12px 0 0;text-align:center;color:var(--ink2);font-size:14px}
+  .again{display:block;margin:20px auto 0;text-decoration:underline;text-underline-offset:5px;font-weight:500;padding:6px}
+
+  /* ---- reply sheet ---- */
+  dialog{border:0;padding:22px 20px 20px;width:min(440px,calc(100% - 20px));border-radius:16px;background:var(--light);color:var(--ink);
+    box-shadow:0 20px 50px rgba(30,20,10,.35)}
+  dialog::backdrop{background:rgba(40,30,20,.45)}
+  dialog h2{font:600 22px/1.25 var(--serif);margin:0 0 14px;overflow-wrap:anywhere}
+  dialog label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+  dialog textarea{width:100%;min-height:150px;padding:12px;border:1px solid #d9cbb4;border-radius:10px;background:#fff;color:var(--ink);font:400 16px/1.5 'Be Vietnam Pro',sans-serif;resize:vertical}
+  dialog .tip{margin:6px 0 14px;color:var(--ink2);font-size:13.5px}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .row button{flex:1 1 150px;padding:12px 14px;border-radius:10px;font-weight:600;font-size:15px}
+  .b1{background:var(--pine);color:var(--light)}
+  .b2{border:1.5px solid var(--pine)!important;color:var(--pine)}
+  .close{display:block;margin:14px auto 0;text-decoration:underline;text-underline-offset:4px;font-weight:500;padding:4px}
+  .status{min-height:1.4em;margin:12px 0 0;font-size:14px;color:var(--pine);font-weight:500;text-align:center}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*:before,*:after{transition:none!important;animation:none!important}
+    .day.hen path{stroke-dashoffset:0}.photo img{transform:none}
+  }
+</style>
+</head>
+<body>
+<img class="hoa" src="assets/w7/hoa.webp" alt="" aria-hidden="true">
+<img class="hoa b" src="assets/w7/hoa.webp" alt="" aria-hidden="true">
+<main class="col" id="home">
+  <p class="hello" id="hello">Cậu ơi,</p>
+  <h1>Để dành<br>một hôm<br>cho nhau.</h1>
+  <p class="lead" id="lead">Mình khoanh sẵn ba lời hẹn. Cậu chọn một hôm nha.</p>
+  <section class="cal" aria-label="Lịch tháng 12 năm 2026">
+    <div class="cal-top"></div>
+    <div class="cal-head"><b>THÁNG 12</b><span>2026</span></div>
+    <div class="grid" id="grid"></div>
+  </section>
+  <p class="hint">Chạm một ô đã khoanh để mở lời hẹn.</p>
+  <p class="note">Lịch mình gợi ý thôi, hai đứa chốt lại nha.</p>
+</main>
+
+<section class="view" id="view" aria-hidden="true">
+  <div class="view-in">
+    <div class="photo"><img id="scene" alt=""><div class="tear" aria-hidden="true"><span id="tearDay">20</span></div></div>
+    <div class="body">
+      <p class="when" id="when" tabindex="-1"></p>
+      <p class="climax" id="climax"></p>
+      <div class="rest">
+        <p class="wish">Chúc cậu một mùa Noel ấm bụng, nhẹ lòng. Mong năm tới hai đứa vẫn có thời gian cho nhau, kể cả những hôm chẳng có gì đặc biệt.</p>
+        <p class="invite" id="invite"></p>
+        <p class="sign" id="sign">Hẹn cậu nha.</p>
+        <button class="reply" id="reply">Nhắn lại là mình chọn cái này</button>
+        <p class="small">Cậu có thể sửa lời nhắn trước khi gửi.<br>Hôm đó bận thì mình đổi ngày nha.</p>
+        <button class="again" id="again">Chọn lại lời hẹn</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<dialog id="sheet" aria-labelledby="sheetTitle">
+  <h2 id="sheetTitle">Nhắn lại một câu nha</h2>
+  <label for="msg">Lời nhắn của cậu</label>
+  <textarea id="msg"></textarea>
+  <p class="tip">Sửa câu này cho đúng giọng cậu rồi gửi nha.</p>
+  <div class="row">
+    <button class="b1" id="share" hidden>Chia sẻ lời nhắn</button>
+    <button class="b2" id="copy">Sao chép lời nhắn</button>
+  </div>
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+  <button class="close" id="close">Về thiệp</button>
+</dialog>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const q = new URLSearchParams(location.search);
+  const clean = v => (v || '').trim().replace(/\s+/g, ' ').slice(0, 40);
+  const to = clean(q.get('to')), from = clean(q.get('from'));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // names only ever go through textContent / value
+  if (to) { $('hello').textContent = to + ' ơi,'; document.title = to + ' ơi, để dành một hôm cho nhau'; }
+  if (from) {
+    $('lead').textContent = from + ' khoanh sẵn ba lời hẹn. Cậu chọn một hôm nha.';
+    $('sign').textContent = 'Hẹn cậu, ' + from + '.';
+    $('reply').textContent = 'Nhắn cho ' + from + ' là mình chọn cái này';
+    $('sheetTitle').textContent = 'Nhắn ' + from + ' một câu nha';
+  }
+  const who = from || 'người gửi thiệp';
+
+  // three promises; the sender can move day/time/place via ?ak= &dp= &nt= ("day|HH:MM|place", made by tao-link.html)
+  const PLANS = [
+    { k: 'ak', day: 20, time: '21:00', where: 'ở Hồ Con Rùa', img: 'an-khuya', label: 'Ăn khuya', alt: 'Hai người bạn ngồi ghế nhựa ăn mì nóng ở quán vỉa hè dưới ánh đèn vàng',
+      climax: 'Mì còn nóng.\nChuyện mình cứ kể từ từ.',
+      invite: (d, t, w) => d + '/12, ' + t + ', gặp ' + w + ' rồi kiếm quán mì vỉa hè gần đó nha. Hai tô nóng, ngồi kể nhau nghe dạo này thế nào.',
+      plan: w => 'gặp ' + w + ' rồi kiếm quán mì gần đó nhé' },
+    { k: 'dp', day: 23, time: '19:00', where: 'trước Bưu điện Thành phố', img: 'dao-pho', label: 'Dạo phố', alt: 'Hai người bạn đi bộ dưới dây đèn Noel trên vỉa hè phố',
+      climax: 'Đèn phố sáng rồi.\nĐi một vòng với mình nha.',
+      invite: (d, t, w) => d + '/12, ' + t + ', gặp ' + w + ' rồi đi bộ ngắm đèn Noel nha. Đi chậm thôi, lâu rồi hai đứa chưa có một vòng như vậy.',
+      plan: w => 'gặp ' + w + ' rồi đi ngắm đèn Noel nhé' },
+    { k: 'nt', day: 27, time: '15:00', where: 'trước Bưu điện Thành phố', img: 'ngoi-tam', label: 'Ngồi tám', alt: 'Hai người bạn ngồi bên bàn gỗ nhỏ trong quán cà phê, hai ly nước',
+      climax: 'Hai ly nước.\nCả buổi để nghe cậu kể.',
+      invite: (d, t, w) => d + '/12, ' + t + ', gặp ' + w + ' rồi tìm một quán cà phê nhỏ gần đó nha. Mình để trống cả buổi, cậu cứ kể từ từ.',
+      plan: w => 'gặp ' + w + ' rồi tìm quán cà phê gần đó nhé' },
+  ];
+  const custom = PLANS.map(p => {
+    const v = q.get(p.k); if (!v) return p;
+    const [d, t, w] = v.split('|'), day = Number(d);
+    const place = (w || '').trim().replace(/\s+/g, ' ').slice(0, 60);
+    return Object.assign({}, p, {
+      day: Number.isInteger(day) && day >= 1 && day <= 31 ? day : p.day,
+      time: /^([01]?\d|2[0-3]):[0-5]\d$/.test(t || '') ? t : p.time,
+      where: !place ? p.where : /^(ở|trước|tại|ngay|chỗ|bên|gần|sau|trong|ngoài)\s/i.test(place) ? place : 'ở ' + place,
+    });
+  });
+  const list = new Set(custom.map(p => p.day)).size === 3 ? custom : PLANS; // two promises on one day: fall back
+  const HEN = {}; list.forEach(p => { HEN[p.day] = p; });
+  const replyText = d => {
+    const h = HEN[d];
+    return (from ? from + ' ơi, mình chọn ' : 'Mình chọn ') + h.label + ' nha! ' + d + '/12 lúc ' + h.time + ', ' + h.plan(h.where) + '. ' +
+      (to ? 'Mình là ' + to + ' nè, hai đứa chốt lại giờ qua tin nhắn nha.' : 'Hai đứa chốt lại giờ qua tin nhắn nha.');
+  };
+  // warm the cache so the scene is there when the day opens
+  Object.values(HEN).forEach(h => { new Image().src = 'assets/w7/' + h.img + '.webp'; });
+
+  // ---- calendar: December 2026 starts on a Tuesday ----
+  const grid = $('grid');
+  ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].forEach(t => { const s = document.createElement('span'); s.className = 'dow'; s.textContent = t; grid.append(s); });
+  grid.append(document.createElement('span'));
+  const RING = 'M30 6C46 4 56 16 55 31C54 46 42 56 28 55C13 54 4 43 5 29C6 16 16 7 34 8';
+  for (let d = 1; d <= 31; d++) {
+    let el;
+    if (HEN[d]) {
+      el = document.createElement('button');
+      el.className = 'day hen'; el.dataset.d = d;
+      el.setAttribute('aria-label', 'Ngày ' + d + ' tháng 12, ' + HEN[d].label + ' lúc ' + HEN[d].time);
+      el.append(d);
+      const sm = document.createElement('small'); sm.textContent = HEN[d].label; el.append(sm);
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); el.append(svg); svg.setAttribute('viewBox', '0 0 60 60'); svg.setAttribute('preserveAspectRatio', 'none'); svg.setAttribute('aria-hidden', 'true');
+      svg.style.transform = 'rotate(' + (d * 37 % 24 - 12) + 'deg)';
+      const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', RING); p.setAttribute('pathLength', '1'); svg.append(p);
+      el.addEventListener('click', () => openDay(d, el));
+    } else { el = document.createElement('span'); el.className = 'day'; el.textContent = d; }
+    grid.append(el);
+  }
+  for (let i = 0; i < 3; i++) grid.append(document.createElement('span')); // fill the last row
+
+  // ---- open / close a day ----
+  const view = $('view'), home = $('home');
+  let cur = null, cell = null, timers = [];
+  const later = (fn, ms) => timers.push(setTimeout(fn, reduce.matches ? 0 : ms));
+  function clipTo(el) {
+    const r = el.getBoundingClientRect(), W = innerWidth, H = innerHeight;
+    view.style.setProperty('--ct', r.top + 'px'); view.style.setProperty('--cl', r.left + 'px');
+    view.style.setProperty('--cr', (W - r.right) + 'px'); view.style.setProperty('--cb', (H - r.bottom) + 'px');
+  }
+  function openDay(d, el) {
+    if (cur) return;
+    cur = d; cell = el; const h = HEN[d];
+    $('scene').src = 'assets/w7/' + h.img + '.webp'; $('scene').alt = h.alt;
+    $('tearDay').textContent = d;
+    $('when').textContent = d + '/12 · ' + h.time + ' · ' + h.label;
+    $('climax').textContent = h.climax;
+    $('invite').textContent = h.invite(d, h.time, h.where);
+    $('msg').value = replyText(d);
+    home.classList.add('picking'); el.classList.add('on');
+    clipTo(el); view.scrollTop = 0;
+    view.classList.remove('peak', 'msg');
+    view.setAttribute('aria-hidden', 'false'); home.setAttribute('aria-hidden', 'true');
+    history.pushState({ hen: d }, '');
+    later(() => { view.classList.add('show'); $('when').focus({ preventScroll: true }); }, 180);
+    later(() => view.classList.add('peak'), 620 + 180);
+    later(() => view.classList.add('msg'), 2100);
+  }
+  function finishNow() { timers.forEach(clearTimeout); timers = []; view.classList.add('show', 'peak', 'msg'); }
+  view.addEventListener('click', e => { if (cur && !view.classList.contains('msg') && !e.target.closest('button')) finishNow(); });
+
+  function closeDay(fromPop) {
+    if (!cur) return;
+    timers.forEach(clearTimeout); timers = [];
+    clipTo(cell); view.classList.remove('show');
+    view.setAttribute('aria-hidden', 'true'); home.removeAttribute('aria-hidden');
+    home.classList.remove('picking'); cell.classList.remove('on');
+    const c = cell; cur = null;
+    c.focus({ preventScroll: true });
+    if (!fromPop && history.state && history.state.hen) history.back();
+  }
+  $('again').addEventListener('click', () => closeDay(false));
+  addEventListener('popstate', () => closeDay(true));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && cur && !$('sheet').open) closeDay(false); });
+
+  // ---- reply sheet: share or copy, never claim it was sent ----
+  const sheet = $('sheet'), status = $('status'), say = t => { status.textContent = t; };
+  if (navigator.share) $('share').hidden = false;
+  $('reply').addEventListener('click', () => { say(''); sheet.showModal(); });
+  $('close').addEventListener('click', () => sheet.close());
+  $('share').addEventListener('click', async () => {
+    try { await navigator.share({ text: $('msg').value }); say('Lời nhắn vẫn ở đây, cậu gửi lúc nào cũng được.'); }
+    catch (e) { if (e.name !== 'AbortError') say('Chưa chia sẻ được. Cậu sao chép lời nhắn rồi gửi cho ' + who + ' nha.'); }
+  });
+  $('copy').addEventListener('click', async () => {
+    const ta = $('msg');
+    try { await navigator.clipboard.writeText(ta.value); }
+    catch (e) {
+      ta.select();
+      let ok = false; try { ok = document.execCommand('copy'); } catch (_) {}
+      if (!ok) return say('Cậu nhấn giữ lời nhắn để chọn và sao chép nha.');
+    }
+    say('Đã sao chép. Dán vào cuộc trò chuyện với ' + who + ' nha.');
+  });
+})();
+</script>
+</body>
+</html>

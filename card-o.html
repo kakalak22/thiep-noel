@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F6EDDC">
+<title>Noel này, có quà cho cậu</title>
+<meta name="description" content="Kéo đuôi nơ để mở một lời chúc Noel dành riêng cho cậu.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Noel này, có quà cho cậu">
+<meta property="og:description" content="Kéo đuôi nơ để mở một lời chúc Noel dành riêng cho cậu.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="assets/o/bow.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,600;1,400;1,600&family=Be+Vietnam+Pro:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#F6EDDC;--ribbon:#A92338;--pine:#183F34;--gold:#C6A267;--ink:#352723;--cream:#FBF4E6;
+    --by:52%;--bw:340px;--rb:56px;--ease:cubic-bezier(.7,0,.2,1)}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;overflow:hidden;background:var(--pine)}
+  body{font:400 18px/1.55 'Be Vietnam Pro',system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+  .stage{position:fixed;inset:0;height:100vh;height:100dvh;overflow:hidden;perspective:1400px}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+  button:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:6px}
+
+  /* ---- the card underneath ---- */
+  .card{position:absolute;inset:0;background:radial-gradient(ellipse 90% 70% at 50% 40%,#1f4a3e 0,#183F34 55%,#11302a 100%);color:var(--cream);
+    display:flex;flex-direction:column;padding:max(9vh,56px) 40px 0;overflow-y:auto}
+  .card:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.3;mix-blend-mode:soft-light;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .card-inner{max-width:440px;width:100%;margin:0 auto;position:relative}
+  .card h1{font:italic 600 clamp(40px,11.5vw,62px)/1.1 'Noto Serif',Georgia,serif;text-align:center;margin:0;letter-spacing:-.01em}
+  .orn{display:block;width:150px;height:26px;margin:14px auto 30px;color:var(--gold)}
+  .card h2{font:600 clamp(30px,8.4vw,40px)/1.2 'Noto Serif',Georgia,serif;margin:0 0 14px;outline:none;overflow-wrap:anywhere}
+  .card p{margin:0 0 14px;font-size:clamp(18px,4.8vw,21px);font-weight:500}
+  .card .sign{opacity:.8;font-weight:400;margin-top:18px}
+  .replay{font-size:16px;text-decoration:underline;text-underline-offset:5px;padding:6px 0;opacity:.9;color:var(--cream)}
+  .card .r{opacity:0;transform:translateY(12px);transition:opacity .8s ease,transform .8s ease}
+  .open .card .r{opacity:1;transform:none}
+  .open .card .r:nth-child(1){transition-delay:1.25s}.open .card .r:nth-child(2){transition-delay:1.35s}
+  .open .card .r:nth-child(3){transition-delay:.75s}.open .card .r:nth-child(4){transition-delay:1.5s}
+  .open .card .r:nth-child(5){transition-delay:1.65s}.open .card .r:nth-child(6){transition-delay:1.8s}.open .card .r:nth-child(7){transition-delay:1.9s}
+  .card-tail{position:sticky;bottom:0;display:block;width:calc(100% + 80px);margin:24px -40px 0;height:90px;margin-top:auto;opacity:0;transition:opacity 1s 1.6s}
+  .open .card-tail{opacity:1}
+
+  /* ---- wrapping paper: two flaps that open to the sides ---- */
+  .flap{position:absolute;top:0;bottom:0;width:50%;background:var(--paper) url(assets/o/paper.jpg) 0 0/512px;transition:transform 1.1s var(--ease) .35s;z-index:2;
+    box-shadow:inset 0 0 60px rgba(120,90,50,.12)}
+  .flap.l{left:0;transform-origin:0 50%}
+  .flap.r{right:0;transform-origin:100% 50%;background-position:calc(-50vw) 0}
+  .open .flap.l{transform:translateX(calc(-100% + 16px)) rotateY(28deg);box-shadow:inset -10px 0 18px rgba(80,50,20,.25),8px 0 24px rgba(0,0,0,.35)}
+  .open .flap.r{transform:translateX(calc(100% - 16px)) rotateY(-28deg);box-shadow:inset 10px 0 18px rgba(80,50,20,.25),-8px 0 24px rgba(0,0,0,.35)}
+  .hband{position:absolute;top:calc(var(--by) - var(--rb) / 2);height:var(--rb);width:100%;
+    background:linear-gradient(180deg,#7a1424,#b02a40 22%,#d24a5e 48%,#a92338 70%,#6e1220);box-shadow:0 2px 6px rgba(60,10,15,.25)}
+  .sprig{position:absolute;right:18px;bottom:12%;width:84px;opacity:.28;color:#8c7a5c}
+  .vband{font-size:clamp(14px,3.9vw,19px);position:absolute;z-index:3;left:50%;top:0;bottom:0;width:var(--rb);margin-left:calc(var(--rb) / -2);transition:transform .8s var(--ease) .2s,opacity .6s .3s;
+    background:linear-gradient(90deg,#7a1424,#b02a40 22%,#d24a5e 48%,#a92338 70%,#6e1220);box-shadow:0 0 6px rgba(60,10,15,.3);
+    -webkit-mask:linear-gradient(#000 0 max(5vh,28px),transparent max(7.5vh,42px) calc(max(9vh,50px) + 9.5em),#000 calc(max(9vh,50px) + 11.5em) calc(100% - 25vh),transparent calc(100% - 17vh),#000 calc(100% - 9vh));
+            mask:linear-gradient(#000 0 max(5vh,28px),transparent max(7.5vh,42px) calc(max(9vh,50px) + 9.5em),#000 calc(max(9vh,50px) + 11.5em) calc(100% - 25vh),transparent calc(100% - 17vh),#000 calc(100% - 9vh))}
+  .open .vband{transform:translateY(105%);opacity:0}
+
+  /* ---- bow, tag, tail ---- */
+  .bow{position:absolute;z-index:5;left:50%;top:var(--by);width:var(--bw);height:var(--bw);margin:calc(var(--bw) / -2) 0 0 calc(var(--bw) / -2);pointer-events:none;
+    will-change:transform;transition:opacity .35s}
+  .bow img{width:100%;height:100%;display:block;filter:drop-shadow(0 8px 10px rgba(70,20,20,.28))}
+  .open .bow{opacity:0}
+  .tag{position:absolute;z-index:6;left:calc(50% + var(--bw) * .06);top:calc(var(--by) + var(--bw) * .16);transform:rotate(-13deg);transform-origin:8px 50%;
+    padding:12px 18px 12px 30px;max-width:58vw;background:#f8efdc;border-radius:4px 10px 10px 4px;box-shadow:0 6px 12px rgba(60,30,10,.25),inset 0 0 0 1px rgba(150,120,80,.25);
+    font:italic 400 clamp(20px,5.4vw,26px)/1.15 'Noto Serif',Georgia,serif;color:var(--ink);transition:transform .7s var(--ease),opacity .5s;pointer-events:none;overflow-wrap:anywhere}
+  .tag:before{content:"";position:absolute;left:11px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--paper);box-shadow:inset 0 1px 2px rgba(0,0,0,.35)}
+  .open .tag{transform:translateY(70vh) rotate(-40deg);opacity:0}
+  svg.tail{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;overflow:visible;transition:opacity .4s}
+  .open svg.tail{opacity:0}
+  .grab{position:absolute;z-index:7;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;touch-action:none;cursor:grab}
+  .grab:active{cursor:grabbing}
+
+  /* ---- intro copy + controls ---- */
+  .intro{position:absolute;z-index:3;left:0;right:0;top:max(9vh,50px);text-align:center;margin:0;padding:0 24px;pointer-events:none;
+    font:italic 400 clamp(26px,7.4vw,36px)/1.28 'Noto Serif',Georgia,serif;color:var(--ink);transition:opacity .4s}
+  .intro svg{display:block;width:120px;height:22px;margin:10px auto 0;color:var(--gold)}
+  .hint{position:absolute;z-index:5;left:0;right:0;bottom:calc(9vh + 26px);margin:0;text-align:center;font:italic 400 clamp(20px,5.4vw,24px) 'Noto Serif',Georgia,serif;pointer-events:none;transition:opacity .4s}
+  .hint svg{display:block;width:22px;height:14px;margin:6px auto 0;color:var(--gold);animation:nudge 1.8s ease-in-out infinite}
+  @keyframes nudge{50%{transform:translateY(5px)}}
+  .open .intro,.open .hint,.open .skip{opacity:0;pointer-events:none}
+  .ctl{position:absolute;z-index:8;bottom:max(18px,env(safe-area-inset-bottom));font-size:17px;font-weight:500;padding:6px 2px;text-decoration:underline;text-underline-offset:5px;transition:color .6s .8s,opacity .4s}
+  .sound{left:22px}.skip{right:22px}
+  .open .sound{color:var(--cream)}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main class="stage" id="stage">
+  <section class="card" aria-live="polite">
+    <div class="card-inner">
+      <h1 class="r">Noel vui nhé</h1>
+      <svg class="orn r" viewBox="0 0 150 26" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true">
+        <path d="M8 13h44M18 13l-6-6M26 13l-6-6M34 13l-6-6M42 13l-6-6M18 13l-6 6M26 13l-6 6M34 13l-6 6M42 13l-6 6"/>
+        <path d="M142 13H98M132 13l6-6M124 13l6-6M116 13l6-6M108 13l6-6M132 13l6 6M124 13l6 6M116 13l6 6M108 13l6 6"/>
+        <path d="M75 4l2.6 6.2 6.4.4-5 4 1.7 6.4L75 17.4 69.3 21l1.7-6.4-5-4 6.4-.4z" fill="currentColor" stroke="none"/>
+      </svg>
+      <h2 class="r" id="who" tabindex="-1">Cậu ơi,</h2>
+      <p class="r">Chúc cậu một mùa Noel thật vui và ấm.</p>
+      <p class="r">Hẹn cậu một bữa ngon, mình ngồi kể nhau nghe chuyện cuối năm nhé!</p>
+      <p class="r sign">Từ: Bạn của bạn</p>
+      <div class="r"><button class="replay" id="replay">Xem lại</button></div>
+    </div>
+    <svg class="card-tail" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M-10 60C60 20 120 85 200 55S330 25 410 70" stroke="#7a1424" stroke-width="26" fill="none"/>
+      <path d="M-10 60C60 20 120 85 200 55S330 25 410 70" stroke="#c23a50" stroke-width="10" fill="none" opacity=".7"/>
+    </svg>
+  </section>
+
+  <div class="flap l"><div class="hband"></div></div>
+  <div class="flap r"><div class="hband"></div>
+    <svg class="sprig" viewBox="0 0 80 120" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+      <path d="M40 116C42 80 44 40 52 4"/><path d="M41 100l-14-10M42 86l-16-12M43 72l-15-12M45 58l-14-11M47 44l-12-10M49 30l-10-8M41 100l14-8M42 86l16-10M43 72l15-11M45 58l14-10M47 44l12-9M49 30l9-8"/>
+    </svg>
+  </div>
+  <div class="vband"></div>
+
+  <h2 class="intro">Noel này,<br>có quà cho cậu
+    <svg viewBox="0 0 120 22" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" aria-hidden="true">
+      <path d="M6 11h36M14 11l-5-5M22 11l-5-5M30 11l-5-5M14 11l-5 5M22 11l-5 5M30 11l-5 5M114 11H78M106 11l5-5M98 11l5-5M90 11l5-5M106 11l5 5M98 11l5 5M90 11l5 5"/>
+      <path d="M60 3l2.2 5.3 5.6.3-4.3 3.5 1.4 5.5L60 14.6l-4.9 3 1.4-5.5-4.3-3.5 5.6-.3z" fill="currentColor" stroke="none"/>
+    </svg>
+  </h2>
+
+  <svg class="tail" id="tail" aria-hidden="true">
+    <defs><linearGradient id="sat" x1="0" x2="1"><stop offset="0" stop-color="#7a1424"/><stop offset=".5" stop-color="#c63c52"/><stop offset="1" stop-color="#8e1a2c"/></linearGradient></defs>
+    <path id="tailPath" fill="none" stroke="#9c1f33" stroke-width="30" stroke-linecap="butt"/>
+    <path id="tailHi" fill="none" stroke="#d65468" stroke-width="7" stroke-linecap="butt" opacity=".75"/>
+    <path id="tailEnd" fill="#9c1f33"/>
+  </svg>
+  <div class="bow" id="bow"><img src="assets/o/bow.webp" alt="" draggable="false"></div>
+  <div class="tag" id="tag">Gửi cậu</div>
+  <button class="grab" id="grab" aria-label="Kéo đuôi nơ để mở quà"></button>
+
+  <p class="hint">Kéo đuôi nơ xuống
+    <svg viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l8 8 8-8"/></svg>
+  </p>
+  <button class="ctl sound" id="sound" aria-pressed="false">Bật tiếng</button>
+  <button class="ctl skip" id="skip">Đọc lời chúc</button>
+</main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const raw = (new URLSearchParams(location.search).get('to') || '').trim().replace(/\s+/g, ' ').slice(0, 40);
+  if (raw) {
+    $('who').textContent = raw + ' ơi,';
+    $('tag').textContent = 'Gửi ' + raw;
+    document.title = raw + ' ơi, Noel này có quà cho cậu';
+  }
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const stage = $('stage'), bow = $('bow'), grab = $('grab');
+  const tailPath = $('tailPath'), tailHi = $('tailHi'), tailEnd = $('tailEnd');
+
+  // ---- geometry ----
+  let W, H, BY, BW, rest = { x: 0, y: 0 }, end = { x: 0, y: 0 };
+  function layout() {
+    W = innerWidth; H = innerHeight;
+    BW = Math.min(W * 0.8, H * 0.4, 380); BY = H * 0.5;
+    stage.style.setProperty('--bw', BW + 'px');
+    stage.style.setProperty('--by', BY + 'px');
+    stage.style.setProperty('--rb', Math.min(W * 0.14, 64) + 'px');
+    rest = { x: W / 2 - BW * 0.1, y: BY + BW * 0.52 };
+    if (!dragging) { end.x = rest.x; end.y = rest.y; }
+    drawTail(0);
+  }
+
+  // the long tail: from the knot to the point under the finger
+  function drawTail(p) {
+    const kx = W / 2, ky = BY + BW * 0.04;
+    const mx = (kx + end.x) / 2 - 30 + 20 * p, my = (ky + end.y) / 2;
+    const d = `M${kx},${ky} Q${mx},${my} ${end.x},${end.y}`;
+    tailPath.setAttribute('d', d); tailHi.setAttribute('d', d);
+    // V-cut end, perpendicular to the last segment
+    const ang = Math.atan2(end.y - my, end.x - mx), nx = -Math.sin(ang) * 15, ny = Math.cos(ang) * 15;
+    const fx = Math.cos(ang) * 14, fy = Math.sin(ang) * 14;
+    tailEnd.setAttribute('d', `M${end.x + nx},${end.y + ny} L${end.x + nx + fx},${end.y + ny + fy} L${end.x + fx * 0.15},${end.y + fy * 0.15} L${end.x - nx + fx},${end.y - ny + fy} L${end.x - nx},${end.y - ny}Z`);
+    grab.style.left = end.x + 'px'; grab.style.top = end.y + 'px';
+    // bow loops pull in as the tail is pulled
+    bow.style.transform = `scale(${1 - 0.28 * p}, ${1 - 0.12 * p}) rotate(${(end.x - rest.x) * 0.02}deg)`;
+  }
+
+  // ---- sound ----
+  let ac = null, soundOn = false, rustleGain = null;
+  function rustle(v) {
+    if (!soundOn || !ac) return;
+    if (!rustleGain) {
+      const len = ac.sampleRate, buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (0.5 + 0.5 * Math.random());
+      const s = ac.createBufferSource(); s.buffer = buf; s.loop = true;
+      const f = ac.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 2200;
+      rustleGain = ac.createGain(); rustleGain.gain.value = 0;
+      s.connect(f).connect(rustleGain).connect(ac.destination); s.start();
+    }
+    rustleGain.gain.setTargetAtTime(Math.min(0.06, v * 0.004), ac.currentTime, 0.05);
+  }
+  function bell() {
+    if (!soundOn || !ac) return;
+    const t = ac.currentTime;
+    [[784, 0], [1175, .05], [1568, .1]].forEach(([f, d]) => {
+      const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t + d); g.gain.exponentialRampToValueAtTime(0.08, t + d + .01); g.gain.exponentialRampToValueAtTime(0.0001, t + d + 2);
+      o.connect(g).connect(ac.destination); o.start(t + d); o.stop(t + d + 2.1);
+    });
+  }
+  $('sound').addEventListener('click', () => {
+    soundOn = !soundOn;
+    try { if (soundOn && !ac) ac = new (window.AudioContext || window.webkitAudioContext)(); if (ac && ac.state === 'suspended') ac.resume(); }
+    catch (e) { soundOn = false; }
+    if (!soundOn && rustleGain) rustleGain.gain.value = 0;
+    $('sound').setAttribute('aria-pressed', soundOn);
+    $('sound').textContent = soundOn ? 'Tắt tiếng' : 'Bật tiếng';
+  });
+
+  // ---- flow ----
+  let opened = false, dragging = false, start = null, auto = 0, lastY = 0;
+  const PULL = () => Math.max(120, H * 0.2);        // how far to pull before the knot slips
+  function open(instant) {
+    if (opened) return;
+    opened = true; dragging = false; if (rustleGain) rustleGain.gain.value = 0;
+    if (instant) stage.querySelectorAll('*').forEach(el => el.style.transitionDelay = '0s');
+    stage.classList.add('open'); bell();
+    bow.style.transform += ' translateY(30px) scale(.3)';
+    setTimeout(() => $('who').focus({ preventScroll: true }), instant ? 50 : 1500);
+  }
+  function reset() {
+    opened = false; stage.querySelectorAll('*').forEach(el => el.style.transitionDelay = '');
+    stage.classList.remove('open'); end.x = rest.x; end.y = rest.y; drawTail(0);
+    if (reduce.matches) open(true);
+  }
+
+  grab.addEventListener('pointerdown', e => {
+    if (opened) return;
+    dragging = true; start = { x: e.clientX - end.x, y: e.clientY - end.y }; lastY = e.clientY;
+    grab.setPointerCapture(e.pointerId);
+  });
+  grab.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    end.x = Math.max(24, Math.min(W - 24, e.clientX - start.x));
+    end.y = Math.max(rest.y - 40, e.clientY - start.y);
+    rustle(Math.abs(e.clientY - lastY)); lastY = e.clientY;
+  });
+  const release = () => { dragging = false; if (rustleGain) rustleGain.gain.value = 0; };
+  grab.addEventListener('pointerup', release); grab.addEventListener('pointercancel', release);
+  grab.addEventListener('click', e => { if (e.detail === 0) auto = performance.now(); }); // keyboard activation
+  $('skip').addEventListener('click', () => open(true));
+  $('replay').addEventListener('click', reset);
+
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (!opened && !reduce.matches) {
+      if (auto) { const t = Math.min(1, (now - auto) / 700); end.x = rest.x; end.y = rest.y + PULL() * 1.05 * t; if (t === 1) auto = 0; }
+      else if (!dragging) { // let go early: the satin eases back
+        end.x += (rest.x - end.x) * Math.min(1, dt * 7);
+        end.y += (rest.y - end.y) * Math.min(1, dt * 7) + Math.sin(now / 420) * 0.15; // tiny idle sway shows where to hold
+      }
+      const p = Math.max(0, Math.min(1, (end.y - rest.y) / PULL()));
+      drawTail(p);
+      if (p >= 1) open(false);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  addEventListener('resize', layout);
+  reduce.addEventListener('change', () => { if (reduce.matches) open(true); });
+  layout();
+  if (reduce.matches) open(true);
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
