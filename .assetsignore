@@ -1,0 +1,15 @@
+# not part of the public site
+.git
+.gitignore
+.assetsignore
+.agent-runs
+.agent-worktrees
+.crewai-workflow.toml
+wrangler.jsonc
+AGENTS.md
+docs
+mockups
+tasks
+tests
+__pycache__
+*.png
