@@ -1,0 +1,2 @@
+[[quality_gate]]
+run = ["python3", "tests/check_card.py"]

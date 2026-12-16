@@ -1,0 +1,4 @@
+.agent-runs/
+.agent-worktrees/
+__pycache__/
+.DS_Store
