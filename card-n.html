@@ -90,9 +90,21 @@
   </button>
 </main>
 <script>
+// link params: plain ?to=&from=&loi= (old links) or #k=<base64url of JSON> from tao-link.html, so the wish is not readable in the link
+const LINK = (() => {
+  const q = new URLSearchParams(location.search), m = location.hash.match(/k=([\w-]+)/);
+  if (m) try {
+    const b = atob(m[1].replace(/-/g, '+').replace(/_/g, '/'));
+    const o = JSON.parse(new TextDecoder().decode(Uint8Array.from(b, c => c.charCodeAt(0))));
+    for (const k in o) if (typeof o[k] === 'string') q.set(k, o[k]);
+  } catch (e) { /* broken token: fall back to the card's defaults */ }
+  return q;
+})();
+</script>
+<script>
 (() => {
   const $ = id => document.getElementById(id);
-  const raw = (new URLSearchParams(location.search).get('to') || '').trim().replace(/\s+/g, ' ').slice(0, 40);
+  const raw = (LINK.get('to') || '').trim().replace(/\s+/g, ' ').slice(0, 40);
   const NAME = raw || 'Cậu';
   $('who').textContent = NAME + ' ơi';
   $('srName').textContent = 'Gửi ' + NAME;
@@ -349,7 +361,7 @@
 <script>
 // ?from= signs the card, ?loi= replaces the wish (one paragraph per line); text only, never markup
 (() => {
-  const q = new URLSearchParams(location.search);
+  const q = LINK;
   const from = (q.get('from') || '').trim().replace(/\s+/g, ' ').slice(0, 40);
   const lines = (q.get('loi') || '').slice(0, 600).split('\n').map(s => s.trim()).filter(Boolean);
   const sign = document.querySelector('.sign');

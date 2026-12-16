@@ -155,9 +155,21 @@
 </dialog>
 
 <script>
+// link params: plain ?to=&from=&loi= (old links) or #k=<base64url of JSON> from tao-link.html, so the wish is not readable in the link
+const LINK = (() => {
+  const q = new URLSearchParams(location.search), m = location.hash.match(/k=([\w-]+)/);
+  if (m) try {
+    const b = atob(m[1].replace(/-/g, '+').replace(/_/g, '/'));
+    const o = JSON.parse(new TextDecoder().decode(Uint8Array.from(b, c => c.charCodeAt(0))));
+    for (const k in o) if (typeof o[k] === 'string') q.set(k, o[k]);
+  } catch (e) { /* broken token: fall back to the card's defaults */ }
+  return q;
+})();
+</script>
+<script>
 (() => {
   const $ = id => document.getElementById(id);
-  const q = new URLSearchParams(location.search);
+  const q = LINK;
   const clean = v => (v || '').trim().replace(/\s+/g, ' ').slice(0, 40);
   const to = clean(q.get('to')), from = clean(q.get('from'));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');

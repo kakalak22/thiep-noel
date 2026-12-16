@@ -80,6 +80,8 @@
     { k: 'dp', name: 'Dạo phố', day: 23, time: '19:00', where: 'trước Bưu điện Thành phố' },
     { k: 'nt', name: 'Ngồi tám', day: 27, time: '15:00', where: 'trước Bưu điện Thành phố' },
   ];
+  // same format the cards decode: base64url of the UTF-8 JSON, after # so it never reaches the server
+  const token = o => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   const mk = (tag, props) => Object.assign(document.createElement(tag), props);
   PLANS.forEach(p => {
     const fs = mk('fieldset'), lg = mk('legend', { textContent: p.name });
@@ -111,14 +113,16 @@
     const from = $('from').value.trim();
     const names = $('to').value.split('\n').map(s => s.trim()).filter(Boolean);
     (names.length ? names : ['']).forEach(name => {
-      const u = new URL($('card').value, location.href);
-      if (name) u.searchParams.set('to', name);
-      if (from) u.searchParams.set('from', from);
+      const o = {};
+      if (name) o.to = name;
+      if (from) o.from = from;
       const loi = $('loi').value.split('\n').map(t => t.trim()).filter(Boolean).join('\n');
-      if (loi) u.searchParams.set('loi', loi);
+      if (loi) o.loi = loi;
       if (isW7()) vals.forEach(v => { // only write what differs from the card's default, keeps links short
-        if (v.d !== v.p.day || v.t !== v.p.time || v.w !== v.p.where) u.searchParams.set(v.p.k, v.d + '|' + v.t + '|' + v.w);
+        if (v.d !== v.p.day || v.t !== v.p.time || v.w !== v.p.where) o[v.p.k] = v.d + '|' + v.t + '|' + v.w;
       });
+      const u = new URL($('card').value, location.href);
+      if (Object.keys(o).length) u.hash = 'k=' + token(o);
       const link = u.href, li = mk('li');
       const copy = mk('button', { type: 'button', textContent: 'Sao chép' });
       copy.addEventListener('click', async () => {
