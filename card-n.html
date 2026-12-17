@@ -118,6 +118,22 @@ const LINK = (() => {
   $('srName').textContent = 'Gửi ' + NAME;
   if (raw) document.title = raw + ' ơi, có một bông tuyết biết tên cậu';
 
+  // ?td= replaces the big "Noel / vui nhé" title: at most 2 lines, text only
+  let td = (LINK.get('td') || '').split('\n').map(t => t.trim().replace(/\s+/g, ' ')).filter(Boolean).slice(0, 2);
+  if (td.length === 1 && td[0].length > 10 && td[0].includes(' ')) { // one long line: break at the space nearest the middle
+    const w = td[0].split(' '); let best = 1, diff = Infinity;
+    for (let i = 1; i < w.length; i++) { const d = Math.abs(w.slice(0, i).join(' ').length - w.slice(i).join(' ').length); if (d < diff) { diff = d; best = i; } }
+    td = [w.slice(0, best).join(' '), w.slice(best).join(' ')];
+  }
+  td = td.map(l => l.slice(0, 18));
+  if (td.length) { const t = $('title'); t.replaceChildren(); td.forEach((l, i) => { if (i) t.append(document.createElement('br')); t.append(l); }); }
+  function fitTitle() { // shrink the title until each line fits the screen width
+    const t = $('title'); t.style.fontSize = ''; t.style.whiteSpace = 'nowrap';
+    const r = document.createRange(); r.selectNodeContents(t); // width of the text itself, not the full-width block
+    let fs = parseFloat(getComputedStyle(t).fontSize);
+    while (fs > 26 && r.getBoundingClientRect().width > innerWidth * 0.92) t.style.fontSize = (fs -= 2) + 'px';
+  }
+
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const cvs = $('c'), ctx = cvs.getContext('2d');
   const wish = $('wish'), hint = $('hint'), ripple = $('ripple');
@@ -351,7 +367,7 @@ const LINK = (() => {
     W = innerWidth; H = innerHeight;
     cvs.width = W * DPR; cvs.height = H * DPR;
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    fitName(); build();
+    fitTitle(); fitName(); build();
     if (state !== 'intro') showFinal(true);
     if (reduce.matches) render(performance.now());
   }

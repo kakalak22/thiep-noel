@@ -60,6 +60,11 @@
       <div class="field"><label for="to">Tên người nhận, mỗi dòng một người</label><textarea id="to" placeholder="Lan&#10;Minh"></textarea>
         <p class="help">Mỗi tên tối đa 24 ký tự. Để trống thì thiệp gọi chung là "Cậu".</p></div>
     </fieldset>
+    <fieldset id="tdBox" hidden>
+      <legend>Tiêu đề lớn <small>không bắt buộc</small></legend>
+      <div class="field"><label for="td">Thay chữ "Noel vui nhé", tối đa 2 dòng</label><textarea id="td" maxlength="40" style="min-height:64px" placeholder="Noel&#10;vui nhé"></textarea>
+        <p class="help">Mỗi dòng tối đa 18 ký tự. Viết một dòng dài thì thiệp tự chia đôi.</p></div>
+    </fieldset>
     <fieldset>
       <legend>Lời chúc <small>không bắt buộc</small></legend>
       <div class="field"><label for="loi">Lời chúc riêng, mỗi dòng là một đoạn</label><textarea id="loi" maxlength="600" style="min-height:120px"></textarea>
@@ -99,7 +104,7 @@
   });
 
   const isW7 = () => $('card').value === 'card-w7.html';
-  const sync = () => { $('plans').hidden = !isW7(); };
+  const sync = () => { $('plans').hidden = !isW7(); $('tdBox').hidden = $('card').value !== 'card-n.html'; };
   $('card').addEventListener('change', () => { sync(); $('out').replaceChildren(); });
   sync();
 
@@ -120,6 +125,8 @@
       if (from) o.from = from;
       const loi = $('loi').value.split('\n').map(t => t.trim()).filter(Boolean).join('\n');
       if (loi) o.loi = loi;
+      const td = $('td').value.split('\n').map(t => t.trim()).filter(Boolean).slice(0, 2).join('\n');
+      if (td && $('card').value === 'card-n.html') o.td = td;
       if (isW7()) vals.forEach(v => { // only write what differs from the card's default, keeps links short
         if (v.d !== v.p.day || v.t !== v.p.time || v.w !== v.p.where) o[v.p.k] = v.d + '|' + v.t + '|' + v.w;
       });
