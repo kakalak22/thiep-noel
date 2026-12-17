@@ -105,6 +105,13 @@
     *,*:before,*:after{transition:none!important;animation:none!important}
     .day.hen path{stroke-dashoffset:0}.photo img{transform:none}
   }
+  /* long names or wishes wrap instead of pushing the page sideways; slim scrollbar in the card's own tone */
+  .wish,.card,.view{overflow-x:hidden;scrollbar-width:thin;scrollbar-color:rgba(53,46,40,.35) transparent}
+  .wish p,.wish h1,.wish h2,.card p,.rest p,.sign{overflow-wrap:anywhere}
+  ::-webkit-scrollbar{width:6px;height:6px}
+  ::-webkit-scrollbar-track{background:transparent}
+  ::-webkit-scrollbar-thumb{background:rgba(53,46,40,.35);border-radius:6px}
+  ::-webkit-scrollbar-thumb:hover{background:rgba(53,46,40,.55)}
 </style>
 </head>
 <body>
@@ -170,7 +177,7 @@ const LINK = (() => {
 (() => {
   const $ = id => document.getElementById(id);
   const q = LINK;
-  const clean = v => (v || '').trim().replace(/\s+/g, ' ').slice(0, 40);
+  const clean = v => (v || '').trim().replace(/\s+/g, ' ').slice(0, 24);
   const to = clean(q.get('to')), from = clean(q.get('from'));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 

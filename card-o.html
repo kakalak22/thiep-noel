@@ -87,6 +87,13 @@
   .sound{left:22px}.skip{right:22px}
   .open .sound{color:var(--cream)}
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+  /* long names or wishes wrap instead of pushing the page sideways; slim scrollbar in the card's own tone */
+  .wish,.card,.view{overflow-x:hidden;scrollbar-width:thin;scrollbar-color:rgba(251,244,230,.35) transparent}
+  .wish p,.wish h1,.wish h2,.card p,.rest p,.sign{overflow-wrap:anywhere}
+  ::-webkit-scrollbar{width:6px;height:6px}
+  ::-webkit-scrollbar-track{background:transparent}
+  ::-webkit-scrollbar-thumb{background:rgba(251,244,230,.35);border-radius:6px}
+  ::-webkit-scrollbar-thumb:hover{background:rgba(251,244,230,.55)}
 </style>
 </head>
 <body>
@@ -157,7 +164,7 @@ const LINK = (() => {
 <script>
 (() => {
   const $ = id => document.getElementById(id);
-  const raw = (LINK.get('to') || '').trim().replace(/\s+/g, ' ').slice(0, 40);
+  const raw = (LINK.get('to') || '').trim().replace(/\s+/g, ' ').slice(0, 24);
   if (raw) {
     $('who').textContent = raw + ' ơi,';
     $('tag').textContent = 'Gửi ' + raw;
@@ -288,7 +295,7 @@ const LINK = (() => {
 // ?from= signs the card, ?loi= replaces the wish (one paragraph per line); text only, never markup
 (() => {
   const q = LINK;
-  const from = (q.get('from') || '').trim().replace(/\s+/g, ' ').slice(0, 40);
+  const from = (q.get('from') || '').trim().replace(/\s+/g, ' ').slice(0, 24);
   const lines = (q.get('loi') || '').slice(0, 600).split('\n').map(s => s.trim()).filter(Boolean);
   const sign = document.querySelector('.sign');
   if (from) sign.textContent = 'Từ: ' + from;

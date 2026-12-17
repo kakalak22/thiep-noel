@@ -56,9 +56,9 @@
     </fieldset>
     <fieldset>
       <legend>Tên</legend>
-      <div class="field"><label for="from">Tên bạn (người gửi)</label><input id="from" maxlength="40" autocomplete="nickname" placeholder="Bảo"></div>
+      <div class="field"><label for="from">Tên bạn (người gửi)</label><input id="from" maxlength="24" autocomplete="nickname" placeholder="Bảo"></div>
       <div class="field"><label for="to">Tên người nhận, mỗi dòng một người</label><textarea id="to" placeholder="Lan&#10;Minh"></textarea>
-        <p class="help">Để trống thì thiệp gọi chung là "Cậu".</p></div>
+        <p class="help">Mỗi tên tối đa 24 ký tự. Để trống thì thiệp gọi chung là "Cậu".</p></div>
     </fieldset>
     <fieldset>
       <legend>Lời chúc <small>không bắt buộc</small></legend>
@@ -112,6 +112,8 @@
     if (isW7() && vals.some(v => !v.w)) return err.textContent = 'Điền chỗ gặp cho cả ba lời hẹn nha.';
     const from = $('from').value.trim();
     const names = $('to').value.split('\n').map(s => s.trim()).filter(Boolean);
+    const long = names.find(n => [...n].length > 24);
+    if (long) return err.textContent = 'Tên tối đa 24 ký tự: "' + long.slice(0, 30) + '…"';
     (names.length ? names : ['']).forEach(name => {
       const o = {};
       if (name) o.to = name;
