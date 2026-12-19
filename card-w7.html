@@ -27,6 +27,8 @@
   .hoa{position:fixed;z-index:0;pointer-events:none;top:-6px;right:max(-10px,calc(50vw - 260px));width:min(50vw,240px)}
   .hoa.b{top:auto;right:auto;bottom:-20px;left:max(-30px,calc(50vw - 270px));width:min(28vw,130px);bottom:-36px;transform:rotate(180deg);opacity:.8}
 
+  .sound{position:fixed;z-index:6;top:max(12px,env(safe-area-inset-top));right:12px;min-height:40px;padding:6px 14px;border-radius:20px;background:var(--light);color:var(--pine);
+    font-weight:500;font-size:14.5px;box-shadow:0 2px 8px rgba(80,55,30,.22)}
   /* ---- home ---- */
   .hello{font:500 19px/1.3 var(--serif);margin:0 0 8px;overflow-wrap:anywhere}
   h1{font:600 clamp(36px,10.6vw,48px)/1.08 var(--serif);margin:0 0 14px;letter-spacing:-.01em}
@@ -117,6 +119,7 @@
 <body>
 <img class="hoa" src="assets/w7/hoa.webp" alt="" aria-hidden="true">
 <img class="hoa b" src="assets/w7/hoa.webp" alt="" aria-hidden="true">
+<button class="sound" id="sound" data-nhac="wish" data-solo aria-pressed="false">Bật nhạc</button>
 <main class="col" id="home">
   <p class="hello" id="hello">Cậu ơi,</p>
   <h1>Để dành<br>một hôm<br>cho nhau.</h1>
@@ -313,6 +316,77 @@ const LINK = (() => {
     }
     say('Đã sao chép. Dán vào cuộc trò chuyện với ' + who + ' nha.');
   });
+})();
+</script>
+<script>
+// background music: public-domain carols on a synthesized music box, so there is no audio file and no licence to clear.
+// Identical in every card (the gate checks). Starts only from the sound button; ?nhac= picks the song, "khong" = none.
+(() => {
+  const SONGS = { // [meter, beats per minute, melody bars "note:beats" (R = rest), one chord per bar]
+    jingle: [4, 152, 'E5:1 E5:1 E5:2|E5:1 E5:1 E5:2|E5:1 G5:1 C5:1.5 D5:.5|E5:4|F5:1 F5:1 F5:1.5 F5:.5|F5:1 E5:1 E5:1 E5:.5 E5:.5|E5:1 D5:1 D5:1 E5:1|D5:2 G5:2|E5:1 E5:1 E5:2|E5:1 E5:1 E5:2|E5:1 G5:1 C5:1.5 D5:.5|E5:4|F5:1 F5:1 F5:1.5 F5:.5|F5:1 E5:1 E5:1 E5:.5 E5:.5|G5:1 G5:1 F5:1 D5:1|C5:4',
+      'C C C C F C G G C C C C F C G C'],
+    silent: [3, 88, 'G4:1.5 A4:.5 G4:1|E4:3|G4:1.5 A4:.5 G4:1|E4:3|D5:2 D5:1|B4:3|C5:2 C5:1|G4:3|A4:2 A4:1|C5:1.5 B4:.5 A4:1|G4:1.5 A4:.5 G4:1|E4:3|A4:2 A4:1|C5:1.5 B4:.5 A4:1|G4:1.5 A4:.5 G4:1|E4:3|D5:2 D5:1|F5:1.5 D5:.5 B4:1|C5:3|E5:3|C5:1 G4:1 E4:1|G4:1.5 F4:.5 D4:1|C4:3|R:3',
+      'C C C C G G C C F F C C F F C C G G C C C G C C'],
+    wish: [3, 138, 'R:2 G4:1|C5:1 C5:.5 D5:.5 C5:.5 B4:.5|A4:1 A4:1 A4:1|D5:1 D5:.5 E5:.5 D5:.5 C5:.5|B4:1 G4:1 G4:1|E5:1 E5:.5 F5:.5 E5:.5 D5:.5|C5:1 A4:1 G4:.5 G4:.5|A4:1 D5:1 B4:1|C5:2 G4:1|C5:1 C5:1 C5:1|B4:2 B4:1|C5:1 B4:1 A4:1|G4:2 D5:1|E5:1 D5:1 C5:1|G5:1 G4:1 G4:.5 G4:.5|A4:1 D5:1 B4:1|C5:3',
+      'C C F D G E F G C C G D G C G G C'],
+  };
+  const CHORDS = { C: [48, 64, 67], F: [53, 65, 69], G: [43, 62, 67], D: [50, 62, 66], E: [52, 64, 68] };
+  const btn = document.getElementById('sound'), pick = LINK.get('nhac') || btn.dataset.nhac;
+  const solo = btn.hasAttribute('data-solo'); // this card has no other sound, so the button belongs to the music
+  if (pick === 'khong') { if (solo) btn.hidden = true; return; }
+  const [meter, bpm, tune, harmony] = Object.hasOwn(SONGS, pick) ? SONGS[pick] : SONGS[btn.dataset.nhac];
+  const SEMI = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }, beat = 60 / bpm;
+  const bars = tune.split('|').map((b, i) => {
+    let at = 0; const notes = [];
+    b.split(' ').forEach(n => {
+      const [p, len] = n.split(':');
+      if (p !== 'R') notes.push([at, 12 * (+p[1] + 1) + SEMI[p[0]], .2]);
+      at += +len;
+    });
+    const ch = CHORDS[harmony.split(' ')[i]];
+    for (let k = 0; k < meter; k++) notes.push([k, k === 0 ? ch[0] : ch[1 + (k - 1) % 2], k === 0 ? .12 : .045]);
+    return notes;
+  });
+
+  let ac = null, out = null, on = false, bar = 0, next = 0, sleep = 0;
+  function pluck(midi, t, vol) { // a tine: pure tone plus a quick bright overtone
+    [[1, 1, 1.6], [4, .16, .35]].forEach(([mult, amp, dur]) => {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.frequency.value = 440 * 2 ** ((midi - 69) / 12) * mult;
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol * amp, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+      o.connect(g).connect(out); o.start(t); o.stop(t + dur + .05);
+    });
+  }
+  function feed() { // queue the next bar shortly before it is due; the clock freezes while suspended
+    if (!on || ac.state !== 'running') return;
+    if (next < ac.currentTime) next = ac.currentTime + .1;
+    while (next < ac.currentTime + 1.2) {
+      bars[bar].forEach(([b, m, v]) => pluck(m, next + b * beat, v));
+      next += meter * beat; bar = (bar + 1) % bars.length;
+    }
+  }
+  function play() {
+    if (!ac) {
+      ac = new (window.AudioContext || window.webkitAudioContext)();
+      out = ac.createGain(); out.gain.value = 0; out.connect(ac.destination);
+      setInterval(feed, 250);
+    }
+    clearTimeout(sleep); on = true;
+    ac.resume().then(() => { out.gain.setTargetAtTime(.55, ac.currentTime, .25); feed(); }).catch(() => {});
+  }
+  function stop() {
+    on = false; if (!ac) return;
+    out.gain.setTargetAtTime(0, ac.currentTime, .08);
+    sleep = setTimeout(() => ac.suspend(), 450);
+  }
+  btn.addEventListener('click', () => { // runs after the card's own handler, which has already flipped aria-pressed
+    if (solo) {
+      const now = btn.getAttribute('aria-pressed') !== 'true';
+      btn.setAttribute('aria-pressed', now); btn.textContent = now ? 'Tắt nhạc' : 'Bật nhạc';
+    }
+    try { btn.getAttribute('aria-pressed') === 'true' ? play() : stop(); } catch (e) { on = false; } // no Web Audio: the card stays silent
+  });
+  document.addEventListener('visibilitychange', () => { if (ac && on) document.hidden ? ac.suspend() : ac.resume(); });
 })();
 </script>
 </body>

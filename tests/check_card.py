@@ -29,6 +29,19 @@ for page, copy in PAGES.items():
     for text in copy:
         need(text in src, f"approved copy missing: {text}")
 
+# background music: same block in every card, every bar adds up to its meter
+blocks = {p: re.search(r"// background music:.*?</script>", (ROOT / p).read_text(encoding="utf-8"), re.S) for p in PAGES}
+if not all(blocks.values()) or len({m.group() for m in blocks.values()}) != 1:
+    errors.append("music block missing or different between cards")
+else:
+    songs = re.findall(r"(\w+): \[(\d), \d+, '([^']+)',\s*'([^']+)'\]", blocks["card.html"].group())
+    if len(songs) != 3: errors.append("expected 3 songs")
+    for name, meter, tune, chords in songs:
+        bars = tune.split("|")
+        if len(bars) != len(chords.split()): errors.append(f"{name}: {len(bars)} bars but {len(chords.split())} chords")
+        for i, bar in enumerate(bars, 1):
+            if sum(float(n.split(":")[1]) for n in bar.split()) != int(meter): errors.append(f"{name}: bar {i} is off the beat")
+
 if errors:
     print("FAIL\n- " + "\n- ".join(errors)); sys.exit(1)
 print("PASS", ", ".join(PAGES))

@@ -70,6 +70,17 @@
       <div class="field"><label for="loi">Lời chúc riêng, mỗi dòng là một đoạn</label><textarea id="loi" maxlength="600" style="min-height:120px"></textarea>
         <p class="help">Để trống thì dùng lời chúc có sẵn của thiệp. Thiệp đã có sẵn câu "Tên ơi," ở đầu, cậu chỉ cần viết phần sau.</p></div>
     </fieldset>
+    <fieldset>
+      <legend>Nhạc nền</legend>
+      <div class="field"><label for="nhac">Bài nhạc</label><select id="nhac">
+        <option value="">Bài mặc định của thiệp</option>
+        <option value="jingle">Jingle Bells (rộn ràng)</option>
+        <option value="silent">Silent Night · Đêm thánh vô cùng (êm)</option>
+        <option value="wish">We Wish You a Merry Christmas (vui)</option>
+        <option value="khong">Không có nhạc</option>
+      </select>
+        <p class="help">Nhạc chỉ phát khi người nhận bấm nút bật tiếng trên thiệp.</p></div>
+    </fieldset>
     <div id="plans"></div>
     <button class="make">Tạo link</button>
     <p class="err" id="err" role="alert"></p>
@@ -125,6 +136,7 @@
       if (from) o.from = from;
       const loi = $('loi').value.split('\n').map(t => t.trim()).filter(Boolean).join('\n');
       if (loi) o.loi = loi;
+      if ($('nhac').value) o.nhac = $('nhac').value;
       const td = $('td').value.split('\n').map(t => t.trim()).filter(Boolean).slice(0, 2).join('\n');
       if (td && $('card').value === 'card-n.html') o.td = td;
       if (isW7()) vals.forEach(v => { // only write what differs from the card's default, keeps links short
